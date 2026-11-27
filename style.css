@@ -26,12 +26,38 @@
     color: #8a7a5a;
   }
   .phone { color: #c9a961; }
-  nav {
-    background: #241d18;
-    padding: 15px 40px;
-    text-align: center;
-    border-bottom: 1px solid #2a221c;
-  }
+nav {
+  background: #241d18;
+  padding: 15px 40px;
+  border-bottom: 1px solid #2a221c;
+  
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* ЛЕВЫЙ блок и ПРАВЫЙ блок по краям */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Блок с обычными ссылками */
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+/* Стили для самих ссылок (чтобы они были как раньше) */
+.nav-links a {
+  color: #e8e0d5;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #c9a961;
+}
   nav a {
     color: #e8e0d5;
     text-decoration: none;
@@ -460,4 +486,556 @@ html {
 
 .gallery-item:hover img {
   transform: scale(1.1); 
+}
+
+/* ===== модальное окно ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: #241d18;
+  border: 1px solid #c9a961;
+  width: 90%;
+  max-width: 900px; 
+  position: relative;
+  padding: 40px;
+  box-shadow: 0 0 40px rgba(201, 169, 97, 0.2);
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+  transform: translateY(0);
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px; right: 20px;
+  font-size: 30px;
+  color: #c9a961;
+  cursor: pointer;
+}
+.close-btn:hover { color: #fff; }
+
+
+.calendar-wrap {
+  margin-bottom: 40px;
+  border-bottom: 1px solid rgba(201, 169, 97, 0.2);
+  padding-bottom: 30px;
+}
+
+.calendar-title {
+  text-align: center;
+  color: #c9a961;
+  letter-spacing: 5px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.calendar-days {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.day {
+  flex: 1;
+  background: #1a1512;
+  border: 1px solid #3a2f24;
+  padding: 15px 10px;
+  text-align: center;
+  color: #e8e0d5;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.day span {
+  display: block;
+  font-size: 18px;
+  color: #c9a961;
+  margin-top: 5px;
+  font-family: Georgia, serif;
+}
+
+.day:hover, .day.active {
+  border-color: #c9a961;
+  background: #2a221c;
+}
+
+
+.modal-body {
+  display: flex;
+  gap: 40px;
+}
+
+.modal-left {
+  flex: 1; 
+}
+
+.master-photo-large {
+  width: 100%;
+  aspect-ratio: 4/5;
+  background: #13100d;
+  border: 1px solid #3a2f24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a7a5a;
+}
+
+.modal-right {
+  flex: 1.5; /* Текст занимает 1.5 части */
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-right h3 {
+  color: #e8e0d5;
+  font-size: 28px;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+  font-weight: normal;
+}
+
+.modal-right .role {
+  color: #c9a961;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+/* Список услуг */
+.services-list {
+  flex-grow: 1; /* Растягиваем, чтобы кнопка была внизу */
+}
+
+.service-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px dashed #3a2f24;
+  color: #b0a595;
+  font-size: 16px;
+}
+
+.service-item span:last-child {
+  color: #c9a961;
+  font-size: 18px;
+}
+
+/* Кнопка */
+.btn-modal {
+  margin-top: 30px;
+  width: 100%;
+  padding: 18px;
+  background: #c9a961;
+  color: #1a1512;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-modal:hover {
+  background: #e8e0d5;
+  box-shadow: 0 0 20px rgba(201, 169, 97, 0.5);
+}
+
+@media (max-width: 700px) {
+  .modal-body { flex-direction: column; }
+  .calendar-days { flex-wrap: wrap; }
+  .day { min-width: 30%; }
+}
+
+
+.master-card {
+  background: #241d18;
+  border: 1px solid #3a2f24;
+  padding: 35px 25px;
+  text-align: center;
+  transition: all 0.4s ease;
+  cursor: pointer; /* Чтобы было видно, что на них можно кликнуть */
+}
+
+.master-card:hover {
+  background: #2a221c;
+  border-color: #c9a961;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(201, 169, 97, 0.15);
+}
+
+
+.master-card h3 {
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: #e8e0d5;
+  margin-bottom: 8px;
+  font-weight: normal;
+}
+
+.master-card .role {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #c9a961;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.master-card .quote {
+  font-style: italic;
+  color: #8a7a5a;
+  font-size: 15px;
+}
+
+/* ===== СТАТУСЫ ДНЕЙ ===== */
+.day {
+  position: relative; /* Чтобы статус позиционировался внутри */
+}
+
+.day .status {
+  font-size: 18px;
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+/* Свободный день */
+.day.free .status {
+  color: #4caf50; /* Зеленая галочка */
+}
+
+/* Занятый день */
+.day.busy .status {
+  color: #e74c3c; /* Красная точка */
+}
+
+.day.busy {
+  opacity: 0.5; /* Занятые дни чуть тусклее */
+  cursor: not-allowed; /* Курсор показывает, что нельзя нажать */
+}
+
+/* Выделенный (выбранный) день */
+.day.active {
+  border-color: #c9a961;
+  background: #2a221c;
+  box-shadow: inset 0 0 10px rgba(201, 169, 97, 0.3);
+}
+
+.day.active .status {
+  transform: scale(1.2);
+  transition: transform 0.2s;
+}
+
+/* ===== эффект песка на фоне ===== */
+.sand-container {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.sand-layer {
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  /* ОГРОМНЫЙ список песчинок */
+  box-shadow: 
+    10vw 20vh 2px #ffffff, 30vw 50vh 4px #c9a961, 60vw 10vh 3px #e8e0d5, 80vw 80vh 5px #c9a961, 90vw 40vh 2px #ffffff,
+    15vw 70vh 3px #e8e0d5, 45vw 90vh 4px #c9a961, 70vw 30vh 2px #ffffff, 85vw 60vh 5px #c9a961, 5vw 85vh 3px #e8e0d5,
+    25vw 15vh 4px #ffffff, 55vw 65vh 3px #c9a961, 75vw 95vh 2px #e8e0d5, 95vw 25vh 5px #c9a961, 35vw 35vh 3px #ffffff,
+    65vw 75vh 4px #c9a961, 20vw 45vh 2px #ffffff, 50vw 5vh 3px #e8e0d5, 85vw 85vh 5px #c9a961, 40vw 55vh 4px #ffffff,
+    12vw 32vh 3px #e8e0d5, 72vw 12vh 4px #c9a961, 82vw 72vh 2px #ffffff, 22vw 82vh 5px #c9a961, 52vw 42vh 3px #e8e0d5,
+    62vw 62vh 4px #c9a961, 92vw 92vh 3px #ffffff, 2vw 2vh 5px #e8e0d5, 32vw 22vh 2px #c9a961, 42vw 72vh 4px #ffffff,
+    18vw 58vh 3px #c9a961, 38vw 88vh 4px #e8e0d5, 58vw 28vh 2px #ffffff, 78vw 48vh 5px #c9a961, 98vw 18vh 3px #e8e0d5,
+    8vw 68vh 4px #c9a961, 48vw 78vh 3px #ffffff, 68vw 38vh 5px #c9a961, 88vw 58vh 4px #e8e0d5, 28vw 98vh 2px #ffffff,
+    14vw 24vh 3px #c9a961, 34vw 54vh 4px #ffffff, 64vw 14vh 2px #e8e0d5, 84vw 84vh 5px #c9a961, 94vw 44vh 3px #ffffff,
+    19vw 74vh 4px #e8e0d5, 49vw 94vh 2px #c9a961, 74vw 34vh 5px #ffffff, 89vw 64vh 3px #c9a961, 9vw 89vh 4px #e8e0d5,
+    29vw 19vh 2px #ffffff, 59vw 69vh 5px #c9a961, 79vw 99vh 3px #e8e0d5, 99vw 29vh 4px #c9a961, 39vw 39vh 2px #ffffff,
+    69vw 79vh 5px #c9a961, 24vw 49vh 3px #ffffff, 54vw 9vh 4px #e8e0d5, 89vw 89vh 2px #c9a961, 44vw 59vh 5px #ffffff,
+    16vw 36vh 4px #e8e0d5, 76vw 16vh 2px #c9a961, 86vw 76vh 3px #ffffff, 26vw 86vh 5px #c9a961, 56vw 46vh 2px #e8e0d5,
+    66vw 66vh 4px #c9a961, 96vw 96vh 3px #ffffff, 6vw 6vh 5px #e8e0d5, 36vw 26vh 2px #c9a961, 46vw 76vh 4px #ffffff;
+  opacity: 0;
+}
+
+/* Настраиваем слои (скорость) */
+.layer-back {
+  animation: windStraight 6s linear infinite;
+  animation-delay: 0s;
+  opacity: 0.6;
+}
+.layer-mid {
+  animation: windStraight 4s linear infinite;
+  animation-delay: -1.5s;
+  opacity: 0.8;
+}
+.layer-front {
+  animation: windStraight 2.5s linear infinite;
+  animation-delay: -0.5s;
+  filter: drop-shadow(0 0 4px #ffffff); 
+}
+
+/* Анимация: просто летим справа налево */
+@keyframes windStraight {
+  0% {
+    transform: translateX(100vw); /* Начинаем за правым краем */
+    opacity: 0;
+  }
+  10% {
+    opacity: 1; /* Быстро появляемся */
+  }
+  90% {
+    opacity: 1; /* Летим через весь экран */
+  }
+  100% {
+    transform: translateX(-20vw); /* Улетаем за левый край */
+    opacity: 0;
+  }
+}
+
+/* --- КНОПКА ПРОФИЛЯ --- */
+.profile-btn {
+  margin-left: auto; /* Отталкивает профиль в самый правый край */
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Расстояние между иконкой и текстом */
+  
+  /* Стили кнопки */
+  color: #1a1512;
+  background: #c9a961;
+  padding: 8px 15px;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.profile-btn:hover {
+  background: #e8e0d5;
+  box-shadow: 0 0 10px rgba(201, 169, 97, 0.8);
+}
+
+/* --- ИКОНКА ЧЕЛОВЕЧКА --- */
+.user-icon {
+  position: relative;
+  width: 16px;
+  height: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.user-head {
+  width: 8px;
+  height: 8px;
+  background-color: #1a1512;
+  border-radius: 50%;
+}
+
+.user-body {
+  width: 16px;
+  height: 7px;
+  background-color: #1a1512;
+  border-radius: 50% 50% 0 0;
+}
+
+/* ===== ПРОФИЛЬ (Мраморная плита) ===== */
+.profile-content {
+  max-width: 900px;
+  display: flex; /* Выстраиваем колонны и плиту в ряд */
+  justify-content: space-between;
+  align-items: stretch;
+  padding: 20px 0; /* Убираем лишние отступы, чтобы колонны были вровень */
+  background: transparent; /* Убираем темный фон окна, оставляем только мрамор */
+  border: none;
+  box-shadow: none;
+}
+
+/* Внутренняя мраморная плита */
+.profile-inner-content {
+  flex-grow: 1;
+  margin: 0 15px;
+  background-color: #e8e0d5;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.5) 0%, transparent 30%),
+    radial-gradient(circle at 90% 80%, rgba(0, 0, 0, 0.1) 0%, transparent 40%);
+  padding: 40px;
+  border: 2px solid #a89b86;
+  box-shadow: 
+    inset 0 0 20px rgba(0,0,0,0.1),
+    0 10px 25px rgba(0,0,0,0.7);
+  position: relative;
+}
+
+/* Декоративные гвозди на плите */
+.profile-inner-content::before, .profile-inner-content::after {
+  content: '♦';
+  position: absolute;
+  font-size: 14px;
+  color: #8a7a5a;
+}
+.profile-inner-content::before { top: 10px; left: 10px; }
+.profile-inner-content::after { bottom: 10px; right: 10px; }
+
+/* --- Шапка профиля --- */
+.profile-header {
+  text-align: center;
+  margin-bottom: 30px;
+  border-bottom: 1px solid rgba(139, 122, 90, 0.3);
+  padding-bottom: 20px;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  background: #f4f0e6;
+  border: 2px solid #a89b86;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  color: #8a7a5a;
+}
+
+.profile-header h3 {
+  color: #2c241b;
+  font-size: 28px;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+.profile-status {
+  color: #7a6a5a;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.profile-status span {
+  color: #8b0000;
+  font-weight: bold;
+}
+
+/* --- Тело профиля --- */
+.profile-body {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+/* Статистика */
+.profile-stats {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.stat-box {
+  background: #f4f0e6;
+  border: 1px solid #a89b86;
+  padding: 15px;
+  text-align: center;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.stat-value {
+  color: #8b0000;
+  font-size: 32px;
+  font-family: Georgia, serif;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  color: #5a4b3a;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* История */
+.profile-history {
+  flex: 2;
+}
+
+.profile-history h4 {
+  color: #5a4b3a;
+  font-size: 16px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #a89b86;
+  padding-bottom: 5px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px dashed #a89b86;
+  color: #2c241b;
+  font-size: 15px;
+}
+
+.history-item span:first-child {
+  color: #7a6a5a;
+}
+
+/* Подвал */
+.profile-footer {
+  text-align: center;
+  border-top: 1px solid rgba(139, 122, 90, 0.3);
+  padding-top: 20px;
+}
+
+.profile-footer p {
+  color: #5a4b3a;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+/* Кнопка */
+.profile-footer .btn-modal {
+  background: #8a7a5a;
+  color: #f4f0e6;
+}
+.profile-footer .btn-modal:hover {
+  background: #2c241b;
+}
+
+/* Позиционирование крестика */
+.profile-content .close-btn {
+  top: 30px;
+  right: 40px;
+  color: #2c241b;
+  z-index: 10;
+}
+.profile-content .close-btn:hover {
+  color: #8b0000;
 }

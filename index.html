@@ -6,7 +6,96 @@
 <title>Афинская ложа</title>
 <link rel="stylesheet" href="style.css">
 </head>
+<script>
+  // База данных всех мастеров
+  const mastersData = {
+    1: {
+      name: 'Александр',
+      role: 'Основатель • Барбер',
+      s1: 'Стрижка',
+      s2: 'Бритьё',
+      calendar: `
+        <div class="day free">ПН<br><span>12</span><div class="status">✓</div></div>
+        <div class="day busy">ВТ<br><span>13</span><div class="status">●</div></div>
+        <div class="day free">СР<br><span>14</span><div class="status">✓</div></div>
+        <div class="day free">ЧТ<br><span>15</span><div class="status">✓</div></div>
+        <div class="day busy">ПТ<br><span>16</span><div class="status">●</div></div>
+        <div class="day free">СБ<br><span>17</span><div class="status">✓</div></div>
+      `
+    },
+    2: {
+      name: 'Дмитрий',
+      role: 'Ведущий мастер',
+      s1: 'Стрижка',
+      s2: 'Укладка',
+      calendar: `
+        <div class="day free">ПН<br><span>12</span><div class="status">✓</div></div>
+        <div class="day free">ВТ<br><span>13</span><div class="status">✓</div></div>
+        <div class="day free">СР<br><span>14</span><div class="status">✓</div></div>
+        <div class="day free">ЧТ<br><span>15</span><div class="status">✓</div></div>
+        <div class="day free">ПТ<br><span>16</span><div class="status">✓</div></div>
+        <div class="day busy">СБ<br><span>17</span><div class="status">●</div></div>
+      `
+    },
+    3: {
+      name: 'Никита',
+      role: 'Специалист по бороде',
+      s1: 'Оформление бороды',
+      s2: 'Королевское бритьё',
+      calendar: `
+        <div class="day busy">ПН<br><span>12</span><div class="status">●</div></div>
+        <div class="day busy">ВТ<br><span>13</span><div class="status">●</div></div>
+        <div class="day free">СР<br><span>14</span><div class="status">✓</div></div>
+        <div class="day free">ЧТ<br><span>15</span><div class="status">✓</div></div>
+        <div class="day free">ПТ<br><span>16</span><div class="status">✓</div></div>
+        <div class="day free">СБ<br><span>17</span><div class="status">✓</div></div>
+      `
+    }
+  };
+
+  function openModal(id) {
+    var data = mastersData[id];
+    if(!data) return;
+
+    document.getElementById('modal-name').innerText = data.name;
+    document.getElementById('modal-role').innerText = data.role;
+    document.getElementById('modal-service-1').innerText = data.s1;
+    document.getElementById('modal-service-2').innerText = data.s2;
+    
+    // Вставляем календарь
+    document.getElementById('modal-calendar').innerHTML = data.calendar;
+    
+    document.getElementById('masterModal').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('masterModal').classList.remove('active');
+  }
+
+  // Закрытие по клику на фон
+  document.addEventListener('DOMContentLoaded', function() {
+    var modal = document.getElementById('masterModal');
+    if(modal) {
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) closeModal();
+      });
+    }
+  });
+
+function openProfile() {
+  document.getElementById('profileModal').classList.add('active');
+}
+function closeProfile() {
+  document.getElementById('profileModal').classList.remove('active');
+}
+</script>
 <body>
+  <!-- Слой с песком -->
+<div class="sand-container">
+  <div class="sand-layer layer-back"></div>
+  <div class="sand-layer layer-mid"></div>
+  <div class="sand-layer layer-front"></div>
+</div>
 <div class="ticker-wrap">
   <div class="ticker-move">
    
@@ -33,12 +122,24 @@
 </header>
 
 <nav>
-  <nav>
-  <a href="#about">О нас</a>
-  <a href="#services">Услуги</a>
-  <a href="#masters">Мастера</a>
-  <a href="#booking">Запись</a>
-  <a href="#reviews">Отзывы</a>
+  
+  <div class="nav-links">
+    <a href="#about">О нас</a>
+    <a href="#services">Услуги</a>
+    <a href="#masters">Мастера</a>
+    <a href="#booking">Запись</a>
+    <a href="#reviews">Отзывы</a>
+  </div>
+  
+  
+  <a href="#" onclick="openProfile(); return false;" class="profile-btn">
+    <div class="user-icon">
+      <div class="user-head"></div>
+      <div class="user-body"></div>
+    </div>
+    <span>Профиль</span>
+  </a>
+
 </nav>
 </nav>
 
@@ -102,14 +203,28 @@
 </section>
 
 <section>
-  <section id="masters">
-  <h2>Мастера</h2>
-  <div class="section-subtitle">Барберы</div>
   <div class="grid">
-    <div class="card"><h3>Александр</h3><div class="role">Основатель • Барбер</div><div class="quote">«Стрижка — это диалог»</div></div>
-    <div class="card"><h3>Дмитрий</h3><div class="role">Ведущий мастер</div><div class="quote">«Мастерство — в терпении»</div></div>
-    <div class="card"><h3>Никита</h3><div class="role">Специалист по бороде</div><div class="quote">«Борода — заявление о себе»</div></div>
+  <!-- Александр (1) -->
+  <div class="master-card" onclick="openModal(1)">
+    <h3>Александр</h3>
+    <div class="role">Основатель • Барбер</div>
+    <div class="quote">«Стрижка — это диалог»</div>
   </div>
+
+  <!-- Дмитрий (2) -->
+  <div class="master-card" onclick="openModal(2)">
+    <h3>Дмитрий</h3>
+    <div class="role">Ведущий мастер</div>
+    <div class="quote">«Мастерство — в терпении»</div>
+  </div>
+
+  <!-- Никита (3) -->
+  <div class="master-card" onclick="openModal(3)">
+    <h3>Никита</h3>
+    <div class="role">Специалист по бороде</div>
+    <div class="quote">«Борода — заявление о себе»</div>
+  </div>
+</div>
 </section>
 
 <section>
@@ -193,5 +308,108 @@
   </div>
   <div class="footer-bottom">© 2025 Афинская ложа</div>
 </footer>
+<!--модальное окно мастера-->
+<div class="modal-overlay" id="masterModal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    
+    <div class="calendar-wrap">
+      <div class="calendar-title">КАЛЕНДАРЬ</div>
+      <!-- Сюда скрипт вставит дни недели -->
+      <div class="calendar-days" id="modal-calendar"></div>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-left">
+        <div class="master-photo-large">
+          <span>Фото мастера</span>
+        </div>
+      </div>
+      
+      <div class="modal-right">
+        <!-- Сюда скрипт вставит имя и роль -->
+        <h3 id="modal-name"></h3>
+        <div class="role" id="modal-role"></div>
+        
+        <div class="services-list">
+          <div class="service-item">
+            <span id="modal-service-1"></span>
+            <span>2 500 ₽</span>
+          </div>
+          <div class="service-item">
+            <span id="modal-service-2"></span>
+            <span>1 800 ₽</span>
+          </div>
+        </div>
+
+        <button class="btn-modal">Записаться к мастеру</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<!-- Модальное окно: Профиль гостя -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal-content profile-content">
+    <span class="close-btn" onclick="closeProfile()">&times;</span>
+    
+    <!-- Добавляем колонны по бокам окна -->
+    <div class="column-wrap">
+      <div class="column left-col"></div>
+      <div class="pedestal"></div>
+    </div>
+
+    <!-- Мраморная табличка с контентом -->
+    <div class="profile-inner-content">
+      <div class="profile-header">
+        <div class="profile-avatar"></div>
+        <h3>Уважаемый гость</h3>
+        <div class="profile-status">Статус: <span>Философ</span></div>
+      </div>
+
+      <div class="profile-body">
+        <!-- Левая колонка: Бонусы и инфо -->
+        <div class="profile-stats">
+          <div class="stat-box">
+            <div class="stat-value">450</div>
+            <div class="stat-label">Драхм (бонусов)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">3</div>
+            <div class="stat-label">Визита</div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: История -->
+        <div class="profile-history">
+          <h4>История визитов</h4>
+          <div class="history-item">
+            <span>12 Окт 2023</span>
+            <span>Стрижка (Александр)</span>
+          </div>
+          <div class="history-item">
+            <span>05 Сен 2023</span>
+            <span>Бритьё (Дмитрий)</span>
+          </div>
+          <div class="history-item">
+            <span>20 Авг 2023</span>
+            <span>Комплекс (Александр)</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="profile-footer">
+        <p>До следующего статуса «Мудрец» осталось 50 драхм!</p>
+        <button class="btn-modal">Записаться на визит</button>
+      </div>
+    </div>
+
+    <!-- Вторая колонна -->
+    <div class="column-wrap">
+      <div class="column right-col"></div>
+      <div class="pedestal"></div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
