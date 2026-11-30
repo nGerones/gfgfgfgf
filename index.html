@@ -88,6 +88,11 @@ function openProfile() {
 function closeProfile() {
   document.getElementById('profileModal').classList.remove('active');
 }
+
+function toggleMenu() {
+  var nav = document.getElementById("navLinks");
+  nav.classList.toggle("active");
+}
 </script>
 <body>
   <!-- Слой с песком -->
@@ -122,16 +127,19 @@ function closeProfile() {
 </header>
 
 <nav>
-  
-  <div class="nav-links">
+  <div class="burger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="nav-links" id="navLinks">
     <a href="#about">О нас</a>
     <a href="#services">Услуги</a>
     <a href="#masters">Мастера</a>
-    <a href="#booking">Запись</a>
-    <a href="#reviews">Отзывы</a>
+    <a href="#masters">Запись</a>
+    <a href="#contacts">Контакты</a>
   </div>
-  
-  
   <a href="#" onclick="openProfile(); return false;" class="profile-btn">
     <div class="user-icon">
       <div class="user-head"></div>
@@ -139,6 +147,7 @@ function closeProfile() {
     </div>
     <span>Профиль</span>
   </a>
+
 
 </nav>
 </nav>
@@ -155,6 +164,20 @@ function closeProfile() {
   <p>Издревне, вся знать и элита общества ходила с роскошной шевелюрой на голове, показывая свой статус не только вещами, но и ухожеными волосами, прическами.</p>
   <p>В ложе вы сможете прикоснуться к этой античной атмосфере и получить один из лучших сервсисов в Москве.</p>
 </section>
+
+<section id="about">
+  <h2>О барбершопе</h2>
+  <div class="section-subtitle">Наша философия</div>
+  <div class="about-content" style="max-width: 800px; margin: 0 auto; text-align: center; color: #b0a595; line-height: 1.8;">
+    <p>«Афинская ложа» — это не просто барбершоп. Это мужской клуб, где античные традиции переплетаются с современным мастерством. Мы верим, что уход за собой — это ритуал.</p>
+    <p>В нашей атмосфере вы можете расслабиться, обсудить последние новости за чашкой кофе и доверить свою внешность лучшим мастерам Москвы!</p>
+    <div style="margin-top: 30px; padding: 20px; border: 1px solid #c9a961; display: inline-block; background: #241d18;">
+      <h3 style="color: #c9a961; margin-bottom: 10px; font-weight: normal;">Режим работы</h3>
+      <p style="color: #e8e0d5; margin: 0;">Пн-Пт: 10:00 — 22:00 | Сб-Вс: 12:00 — 20:00</p>
+    </div>
+  </div>
+</section>
+
 <section class="gallery" id="gallery">
 <h2>Галерея</h2>
   <div class="section-subtitle">Атмосфера и работы</div> <!-- Добавил подзаголовок для красоты -->
@@ -227,18 +250,7 @@ function closeProfile() {
 </div>
 </section>
 
-<section>
-  <section id="booking">
-  <div class="booking"> 
-    <h2>Записаться</h2>
-    <p>Оставьте заявку — мы свяжемся с вами</p>
-    <form class="booking-form" onsubmit="event.preventDefault(); alert('Заявка отправлена!');">
-      <input type="text" placeholder="Ваше имя" required>
-      <input type="tel" placeholder="Телефон" required>
-      <button type="submit">Записаться</button>
-    </form>
-  </div>
-</section>
+
 <!--блок отзывов-->
 <section id="reviews">
   <h2>Отзывы</h2>
@@ -307,6 +319,32 @@ function closeProfile() {
     <div class="footer-col"><h4>Соцсети</h4><p>Instagram</p><p>Telegram</p><p>VK</p></div>
   </div>
   <div class="footer-bottom">© 2025 Афинская ложа</div>
+
+  <section id="contacts">
+  <h2>Контакты</h2>
+  <div class="section-subtitle">Ждем вас в гости</div>
+  <div class="contacts-grid" style="display: flex; justify-content: center; gap: 50px; text-align: center; flex-wrap: wrap;">
+    <div>
+      <h3 style="color: #c9a961; font-weight: normal; margin-bottom: 10px;">📍 Адрес</h3>
+      <p style="color: #b0a595;">г. Москва, ул. Афинская, д. 12</p>
+    </div>
+    <div>
+      <h3 style="color: #c9a961; font-weight: normal; margin-bottom: 10px;">📞 Телефон</h3>
+      <p style="color: #b0a595;">+7 (999) 123-45-67</p>
+    </div>
+    <div>
+      <h3 style="color: #c9a961; font-weight: normal; margin-bottom: 10px;">✉️ Почта</h3>
+      <p style="color: #b0a595;">info@afinskaya-lozha.ru</p>
+    </div>
+  </div>
+</section>
+
+
+<div class="footer-col">
+  <h4>Документы</h4>
+  <a href="#" style="color: #8a7a5a; text-decoration: none; display: block; margin-bottom: 10px;">Политика конфиденциальности</a>
+  <a href="#" style="color: #8a7a5a; text-decoration: none; display: block;">Политика обработки персональных данных</a>
+</div>
 </footer>
 <!--модальное окно мастера-->
 <div class="modal-overlay" id="masterModal">

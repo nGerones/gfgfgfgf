@@ -181,44 +181,8 @@ nav {
     color: #8a7a5a;
     font-size: 15px;
   }
-  .booking {
-    background: #241d18;
-    border: 1px solid #3a2f24;
-    padding: 60px 40px;
-    text-align: center;
-  }
-  .booking p {
-    color: #8a7a5a;
-    margin-bottom: 30px;
-    font-style: italic;
-  }
-  .booking-form {
-    display: flex;
-    gap: 15px;
-    max-width: 700px;
-    margin: 0 auto;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .booking-form input {
-    flex: 1;
-    min-width: 200px;
-    padding: 15px 18px;
-    background: #1a1512;
-    border: 1px solid #3a2f24;
-    color: #e8e0d5;
-    font-family: inherit;
-  }
-  .booking-form button {
-    padding: 15px 40px;
-    background: #c9a961;
-    color: #1a1512;
-    border: none;
-    font-family: inherit;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
+ 
+
   footer {
     background: #13100d;
     border-top: 1px solid #2a221c;
@@ -517,6 +481,28 @@ html {
   box-shadow: 0 0 40px rgba(201, 169, 97, 0.2);
   transform: translateY(20px);
   transition: transform 0.3s ease;
+}
+
+/* Сам контейнер окна */
+.modal-content {
+  background: #241d18;
+  border: 1px solid #c9a961;
+  width: 90%;
+  max-width: 900px;
+  position: relative;
+  padding: 40px;
+  box-shadow: 0 0 40px rgba(201, 169, 97, 0.2);
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+  
+  /* ДОБАВЛЯЕМ СКРОЛЛ */
+  max-height: 90vh; /* Окно не будет выше, чем 90% высоты экрана */
+  overflow-y: auto; /* Включаем вертикальную прокрутку внутри окна */
+}
+
+/* Чтобы при открытии окно плавно выезжало */
+.modal-overlay.active .modal-content {
+  transform: translateY(0);
 }
 
 .modal-overlay.active .modal-content {
@@ -1031,11 +1017,234 @@ html {
 
 /* Позиционирование крестика */
 .profile-content .close-btn {
-  top: 30px;
-  right: 40px;
+  top: 20px;
+  right:75px;
   color: #2c241b;
   z-index: 10;
 }
 .profile-content .close-btn:hover {
   color: #8b0000;
+}
+
+/* фикс песка */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+/* И на всякий случай сами карточки (услуги, мастера, отзывы) */
+.card, .master-card, .review-card {
+  position: relative;
+  z-index: 2; /* Чтобы уж наверняка были выше */
+}
+
+/* ===== АДАПТИВ ДЛЯ ТЕЛЕФОНОВ ===== */
+@media (max-width: 800px) {
+  
+  /* 1. Шапка и меню */
+  header {
+    flex-direction: column;
+    padding: 15px;
+    gap: 15px;
+  }
+  
+  nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .profile-btn {
+    margin-left: 0; /* Убираем прижатие вправо */
+  }
+
+  /* 2. Сетки (Услуги, Мастера, Отзывы) */
+  .grid {
+    grid-template-columns: 1fr; /* Встают в один столбик */
+  }
+
+  /* 3. Галерея (3 в ряд на компе -> 2 в ряд на телефоне) */
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 4. Отзывы (убираем колонны по бокам, оставляем только табличку) */
+  .column-wrap {
+    display: none; 
+  }
+  .review-content {
+    margin: 0; 
+    padding: 30px 20px;
+  }
+
+  /* 5. Профиль и Модальные окна */
+  .profile-content {
+    flex-direction: column;
+  }
+  .modal-body {
+    flex-direction: column;
+  }
+  .calendar-days {
+    flex-wrap: wrap;
+  }
+  .day {
+    min-width: 30%;
+  }
+
+  /* 6. Форма записи */
+  .booking-form {
+    flex-direction: column;
+  }
+  .booking-form input, .booking-form button {
+    width: 100%;
+  }
+
+  /* 7. Шрифты чуть уменьшаем */
+  h2 { font-size: 28px; }
+  .hero h1 { font-size: 32px; }
+}
+
+/* Для совсем маленьких экранов (айфоны) */
+@media (max-width: 400px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .calendar-days .day { min-width: 100%; }
+}
+
+/* Стили для бургера (скрыт на компе) */
+.burger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.burger span {
+  width: 25px;
+  height: 3px;
+  background-color: #c9a961;
+  transition: 0.3s;
+}
+
+/* Показываем бургер только на мобилках */
+@media (max-width: 800px) {
+  .burger { display: flex; }
+  
+  .nav-links {
+    display: none; /* Скрываем ссылки по умолчанию */
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    padding-top: 15px;
+  }
+  
+  /* Класс для открытого меню (добавляется через JS) */
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+   
+  .booking-form {
+    display: flex;
+    flex-direction: column !important; /* Ставим строго в столбик */
+    width: 100% !important;
+    max-width: 100%;
+  }
+
+  .booking-form input {
+    width: 100% !important; /* Растягиваем на всю ширину */
+    max-width: 100% !important;
+    box-sizing: border-box !important; /* Убираем лишние пиксели */
+    margin: 0 0 15px 0; /* Отступ только снизу */
+  }
+
+  .booking-form button {
+    width: 100% !important; /* Кнопка тоже на всю ширину */
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0;
+  }
+/* ЖЕСТКИЙ ФИКС ГОРИЗОНТАЛЬНОЙ ПРОКРУТКИ */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden; /* Запрещаем сайту ехать вправо */
+  margin: 0;
+  padding: 0;
+}
+
+/* Фикс бегущей строки, чтобы она не распирала экран */
+.ticker-wrap {
+  width: 100vw;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Фикс контейнера с песком */
+.sand-container {
+  width: 100vw !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+/* Если какие-то секции вылезают */
+section, header, footer {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+
+.grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 30px !important;
+  max-width: 1100px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
+  box-sizing: border-box !important;
+}
+
+/* Для галереи (3 колонки) */
+.gallery-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 20px !important;
+  max-width: 1100px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
+  box-sizing: border-box !important;
+}
+
+/* Ограничиваем карточки, чтобы они не растягивались */
+.card, 
+.master-card, 
+.review-card, 
+.gallery-item {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Убираем гигантские пропорции у галереи, если они сломались */
+.gallery-item {
+  aspect-ratio: 4 / 3 !important;
+}
+
+/* Фикс для мобилок (чтобы снова вставали в 1 колонку) */
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+@media (max-width: 500px) {
+  .gallery-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
