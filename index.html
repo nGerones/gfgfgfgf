@@ -93,6 +93,43 @@ function toggleMenu() {
   var nav = document.getElementById("navLinks");
   nav.classList.toggle("active");
 }
+
+const policies = {
+  privacy: {
+    title: 'Политика конфиденциальности',
+    text: `
+      <p>1. Общие положения. Настоящая политика конфиденциальности определяет порядок обработки и защиты информации о пользователях сайта.</p>
+      <p>2. Сбор данных. Мы можем собирать имя, контактный телефон, адрес электронной почты и технические данные (cookies, IP-адрес), которые вы добровольно оставляете в формах на сайте.</p>
+      <p>3. Использование данных. Информация используется исключительно для связи с вами, оказания услуг и улучшения работы сайта.</p>
+      <p>4. Защита данных. Мы не передаём ваши данные третьим лицам, за исключением случаев, предусмотренных законодательством РФ.</p>
+    `
+  },
+  personal: {
+    title: 'Политика обработки персональных данных',
+    text: `
+      <p>1. Настоящая политика составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
+      <p>2. Оставляя заявку на сайте, пользователь выражает согласие на сбор, систематизацию, хранение и уточнение своих персональных данных.</p>
+      <p>3. Согласие действует бессрочно и может быть отозвано пользователем в любой момент путём направления уведомления на электронную почту владельца сайта.</p>
+    `
+  }
+};
+
+function openPolicy(type) {
+  document.getElementById('policyTitle').textContent = policies[type].title;
+  document.getElementById('policyText').innerHTML = policies[type].text;
+  document.getElementById('policyModal').classList.add('active');
+  document.body.style.overflow = 'hidden'; // чтобы фон не скроллился
+}
+
+function closePolicy() {
+  document.getElementById('policyModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Закрытие по кнопке Esc
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closePolicy();
+});
 </script>
 <body>
   <!-- Слой с песком -->
@@ -226,7 +263,11 @@ function toggleMenu() {
 </section>
 
 <section>
-  <div class="grid">
+  <section id="masters">
+   <h2>Записаться к мастеру</h2>  
+    <div class="section-subtitle">Записаться к мастеру</div>
+   <div class="grid">
+  
   <!-- Александр (1) -->
   <div class="master-card" onclick="openModal(1)">
     <h3>Александр</h3>
@@ -342,8 +383,8 @@ function toggleMenu() {
 
 <div class="footer-col">
   <h4>Документы</h4>
-  <a href="#" style="color: #8a7a5a; text-decoration: none; display: block; margin-bottom: 10px;">Политика конфиденциальности</a>
-  <a href="#" style="color: #8a7a5a; text-decoration: none; display: block;">Политика обработки персональных данных</a>
+  <a href="#" class="policy-link" onclick="openPolicy('privacy'); return false;">Политика конфиденциальности</a>
+<a href="#" class="policy-link" onclick="openPolicy('personal'); return false;">Политика обработки персональных данных</a>
 </div>
 </footer>
 <!--модальное окно мастера-->
@@ -447,6 +488,14 @@ function toggleMenu() {
       <div class="column right-col"></div>
       <div class="pedestal"></div>
     </div>
+  </div>
+</div>
+<!-- Модальное окно для документов -->
+<div id="policyModal" class="policy-modal" onclick="if(event.target === this) closePolicy()">
+  <div class="policy-modal__content">
+    <button class="policy-modal__close" onclick="closePolicy()">&times;</button>
+    <h2 id="policyTitle" class="policy-modal__title"></h2>
+    <div id="policyText" class="policy-modal__text"></div>
   </div>
 </div>
 </body>
