@@ -113,7 +113,7 @@ nav {
     text-transform: uppercase;
     margin-bottom: 50px;
   }
-  .about p {
+  .story p {
     color: #b0a595;
     max-width: 800px;
     margin: 0 auto 18px;
@@ -1322,3 +1322,22 @@ section, header, footer {
   color: #333333;
   text-decoration: underline;
 }
+
+  /* Фикс профиля на мобилках: в одну колонку */
+  .profile-body {
+    flex-direction: column !important;
+    gap: 20px;
+  }
+
+  .profile-stats, 
+  .profile-history {
+    width: 100% !important;
+    flex: none !important;
+  }
+
+  /* История визитов: дата и текст друг под другом */
+  .history-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
