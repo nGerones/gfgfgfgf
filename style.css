@@ -1,0 +1,1336 @@
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Georgia, serif;
+    background: #1a1512;
+    color: #e8e0d5;
+    line-height: 1.6;
+  }
+  header {
+    background: #13100d;
+    border-bottom: 1px solid #c9a961;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .logo {
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: #c9a961;
+    text-transform: uppercase;
+  }
+  .logo span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: #8a7a5a;
+  }
+  .phone { color: #c9a961; }
+nav {
+  background: #241d18;
+  padding: 15px 40px;
+  border-bottom: 1px solid #2a221c;
+  
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* ЛЕВЫЙ блок и ПРАВЫЙ блок по краям */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Блок с обычными ссылками */
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+/* Стили для самих ссылок (чтобы они были как раньше) */
+.nav-links a {
+  color: #e8e0d5;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #c9a961;
+}
+  nav a {
+    color: #e8e0d5;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 20px;
+  }
+  nav a:hover { color: #c9a961; }
+  .hero {
+    text-align: center;
+    padding: 100px 30px;
+    border-bottom: 1px solid #2a221c;
+  }
+  .hero h1 {
+    font-size: 52px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    font-weight: normal;
+    margin-bottom: 10px;
+  }
+  .hero .subtitle {
+    font-size: 14px;
+    letter-spacing: 8px;
+    color: #c9a961;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+  .hero p {
+    color: #b0a595;
+    max-width: 600px;
+    margin: 0 auto;
+    font-style: italic;
+  }
+  section {
+    padding: 80px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  h2 {
+    font-size: 36px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: normal;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+  .section-subtitle {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #c9a961;
+    text-transform: uppercase;
+    margin-bottom: 50px;
+  }
+  .story p {
+    color: #b0a595;
+    max-width: 800px;
+    margin: 0 auto 18px;
+    text-align: center;
+  }
+  .grid {
+      
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Ровно 3 колонки одинакового размера */
+  gap: 50px; 
+  justify-content: center; /* Центрируем всю сетку */
+
+  .card {
+    background: #241d18;
+    border: 1px solid #3a2f24;
+    padding: 35px 25px;
+    text-align: center;
+    transition: all 0.4s ease; /
+  }
+
+  
+  .card:hover {
+    background: #2a221c; 
+    border-color: #c9a961; 
+    transform: translateY(-8px); 
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6), 
+                0 0 20px rgba(201, 169, 97, 0.2); 
+  }
+
+  
+  .card:hover h3 {
+    color: #c9a961; 
+  }
+    
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+  }
+  
+  .card h3 {
+    font-size: 20px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-weight: normal;
+    margin-bottom: 10px;
+  }
+  .card p {
+    color: #8a7a5a;
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  .price {
+    font-size: 24px;
+    color: #c9a961;
+  }
+  .role {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #c9a961;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+  }
+  .quote {
+    font-style: italic;
+    color: #8a7a5a;
+    font-size: 15px;
+  }
+ 
+
+  footer {
+    background: #13100d;
+    border-top: 1px solid #2a221c;
+    padding: 50px 40px 25px;
+    margin-top: 60px;
+  }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  .footer-col h4 {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #c9a961;
+    margin-bottom: 15px;
+    font-weight: normal;
+  }
+  .footer-col p { color: #8a7a5a; margin-bottom: 8px; }
+  .footer-bottom {
+    text-align: center;
+    padding-top: 25px;
+    border-top: 1px solid #2a221c;
+    color: #5a4f42;
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+  @media (max-width: 800px) {
+    .grid, .footer-inner { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 36px; }
+  }
+
+
+/* блок движущегося текста текста */
+.ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  background-color: #c9a961;
+  padding: 12px 0;
+  border-bottom: 1px solid #13100d;
+
+  position: sticky; 
+  top: 0;
+  z-index: 999;
+}
+
+.ticker-move {
+  display: flex;
+  width: max-content;
+  animation: scrollText 20s linear infinite; /* 20s - скорость */
+}
+
+.ticker__group {
+  display: flex;
+}
+
+.ticker__group span {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  letter-spacing: 5px;
+  color: #1a1512;
+  text-transform: uppercase;
+  padding-right: 40px;
+  white-space: nowrap;
+}
+
+/* анимация текста */
+@keyframes scrollText {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-wrap:hover .ticker-move {
+  animation-play-state: paused; /* Пауза при наведении (если нужно) */
+}
+
+/* ===== блок отзывов ===== */
+#reviews {
+  max-width: 1100px; 
+  margin: 0 auto;    
+  width: 100%;
+}
+#reviews .grid {
+  gap: 70px;
+}
+.review-card {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch; /* Растягиваем колонны на всю высоту карточки */
+  height: 100%;
+  transition: all 0.4s ease;
+}
+/*поворот карточек */
+.review-card:hover {
+  
+  transform: translateY(-10px) rotateX(6deg) rotateY(-4deg);
+  z-index: 10; /* Выводим карточку на передний план */
+}
+
+
+.review-content, .column-wrap {
+  transition: all 0.4s ease;
+}
+
+/* Контейнер для колонны и базы */
+.column-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ===== КОЛОННА (Рифлёный мрамор) ===== */
+.column {
+  width: 26px;
+  flex-grow: 1; /* Тянется вниз */
+  /* Сложный градиент для имитации объема и полосок (каннелюр) */
+  background: repeating-linear-gradient(
+    to right,
+    #d4cdbd 0%, 
+    #fdfaf1 20%, 
+    #a89b86 40%, 
+    #fdfaf1 60%, 
+    #a89b86 80%, 
+    #d4cdbd 100%
+  );
+  background-size: 13px 100%; /* Ширина одной полоски */
+  border-top: 2px solid #fdfaf1; /* Блик сверху */
+  box-shadow: 0 0 15px rgba(0,0,0,0.8); /* Тень, чтобы выделялась на фоне */
+}
+
+/* Капитель (верхушка колонны) */
+.column::before {
+  content: '';
+  display: block;
+  width: 34px;
+  height: 12px;
+  margin-left: -4px;
+  background: #fdfaf1;
+  border: 1px solid #a89b86;
+  border-radius: 2px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* ===== БАЗА (Постамент) ===== */
+.pedestal {
+  width: 40px;
+  height: 14px;
+  background: linear-gradient(to bottom, #fdfaf1, #b0a595);
+  border: 1px solid #8a7a5a;
+  border-radius: 2px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.8);
+  margin-top: -2px;
+}
+
+/* ===== МРАМОРНАЯ ТАБЛИЧКА (Плита) ===== */
+.review-content {
+  flex-grow: 1;
+  margin: 0 8px;
+  /* Цвет камня с легким теплым оттенком */
+  background-color: #e8e0d5;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.5) 0%, transparent 30%),
+    radial-gradient(circle at 90% 80%, rgba(0, 0, 0, 0.1) 0%, transparent 40%);
+  padding: 40px 25px;
+  text-align: center;
+  border: 2px solid #a89b86;
+  box-shadow: 
+    inset 0 0 20px rgba(0,0,0,0.1),
+    0 10px 25px rgba(0,0,0,0.7);
+  position: relative;
+}
+
+/* Декоративные гвозди по углам */
+.review-content::before, .review-content::after {
+  content: '♦';
+  position: absolute;
+  font-size: 14px;
+  color: #8a7a5a;
+}
+.review-content::before { top: 10px; left: 10px; }
+.review-content::after { bottom: 10px; right: 10px; }
+
+/* ===== ТЕКСТ ===== */
+.stars {
+  color: #8b0000;
+  font-size: 20px;
+  margin-bottom: 20px;
+  letter-spacing: 4px;
+}
+
+.review-text {
+  color: #2c241b;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  font-family: Georgia, serif;
+}
+
+.review-author {
+  color: #5a4b3a;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+/*плавное перемещение по сайту*/
+html {
+  scroll-behavior: smooth;
+}
+
+/*галерея фото*/
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 20px; 
+  margin-top: 40px;
+}
+
+.gallery-item {
+  aspect-ratio: 4 / 3;
+  background-color: #241d18;
+  border: 1px solid #3a2f24;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #8a7a5a;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  overflow: hidden; 
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+/* эффект при наведении на фото */
+.gallery-item:hover {
+  border-color: #c9a961;
+  transform: scale(1.02); 
+  box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+}
+
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  transition: all 0.4s ease;
+}
+
+
+.gallery-item:hover img {
+  transform: scale(1.1); 
+}
+
+/* ===== модальное окно ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: #241d18;
+  border: 1px solid #c9a961;
+  width: 90%;
+  max-width: 900px; 
+  position: relative;
+  padding: 40px;
+  box-shadow: 0 0 40px rgba(201, 169, 97, 0.2);
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+
+/* Сам контейнер окна */
+.modal-content {
+  background: #241d18;
+  border: 1px solid #c9a961;
+  width: 90%;
+  max-width: 900px;
+  position: relative;
+  padding: 40px;
+  box-shadow: 0 0 40px rgba(201, 169, 97, 0.2);
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+  
+  /* ДОБАВЛЯЕМ СКРОЛЛ */
+  max-height: 90vh; /* Окно не будет выше, чем 90% высоты экрана */
+  overflow-y: auto; /* Включаем вертикальную прокрутку внутри окна */
+}
+
+/* Чтобы при открытии окно плавно выезжало */
+.modal-overlay.active .modal-content {
+  transform: translateY(0);
+}
+
+.modal-overlay.active .modal-content {
+  transform: translateY(0);
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px; right: 20px;
+  font-size: 30px;
+  color: #c9a961;
+  cursor: pointer;
+}
+.close-btn:hover { color: #fff; }
+
+
+.calendar-wrap {
+  margin-bottom: 40px;
+  border-bottom: 1px solid rgba(201, 169, 97, 0.2);
+  padding-bottom: 30px;
+}
+
+.calendar-title {
+  text-align: center;
+  color: #c9a961;
+  letter-spacing: 5px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.calendar-days {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.day {
+  flex: 1;
+  background: #1a1512;
+  border: 1px solid #3a2f24;
+  padding: 15px 10px;
+  text-align: center;
+  color: #e8e0d5;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.day span {
+  display: block;
+  font-size: 18px;
+  color: #c9a961;
+  margin-top: 5px;
+  font-family: Georgia, serif;
+}
+
+.day:hover, .day.active {
+  border-color: #c9a961;
+  background: #2a221c;
+}
+
+
+.modal-body {
+  display: flex;
+  gap: 40px;
+}
+
+.modal-left {
+  flex: 1; 
+}
+
+.master-photo-large {
+  width: 100%;
+  aspect-ratio: 4/5;
+  background: #13100d;
+  border: 1px solid #3a2f24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a7a5a;
+}
+
+.modal-right {
+  flex: 1.5; /* Текст занимает 1.5 части */
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-right h3 {
+  color: #e8e0d5;
+  font-size: 28px;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+  font-weight: normal;
+}
+
+.modal-right .role {
+  color: #c9a961;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+/* Список услуг */
+.services-list {
+  flex-grow: 1; /* Растягиваем, чтобы кнопка была внизу */
+}
+
+.service-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px dashed #3a2f24;
+  color: #b0a595;
+  font-size: 16px;
+}
+
+.service-item span:last-child {
+  color: #c9a961;
+  font-size: 18px;
+}
+
+/* Кнопка */
+.btn-modal {
+  margin-top: 30px;
+  width: 100%;
+  padding: 18px;
+  background: #c9a961;
+  color: #1a1512;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-modal:hover {
+  background: #e8e0d5;
+  box-shadow: 0 0 20px rgba(201, 169, 97, 0.5);
+}
+
+@media (max-width: 700px) {
+  .modal-body { flex-direction: column; }
+  .calendar-days { flex-wrap: wrap; }
+  .day { min-width: 30%; }
+}
+
+
+.master-card {
+  background: #241d18;
+  border: 1px solid #3a2f24;
+  padding: 35px 25px;
+  text-align: center;
+  transition: all 0.4s ease;
+  cursor: pointer; /* Чтобы было видно, что на них можно кликнуть */
+}
+
+.master-card:hover {
+  background: #2a221c;
+  border-color: #c9a961;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(201, 169, 97, 0.15);
+}
+
+
+.master-card h3 {
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: #e8e0d5;
+  margin-bottom: 8px;
+  font-weight: normal;
+}
+
+.master-card .role {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #c9a961;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.master-card .quote {
+  font-style: italic;
+  color: #8a7a5a;
+  font-size: 15px;
+}
+
+/* ===== СТАТУСЫ ДНЕЙ ===== */
+.day {
+  position: relative; /* Чтобы статус позиционировался внутри */
+}
+
+.day .status {
+  font-size: 18px;
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+/* Свободный день */
+.day.free .status {
+  color: #4caf50; /* Зеленая галочка */
+}
+
+/* Занятый день */
+.day.busy .status {
+  color: #e74c3c; /* Красная точка */
+}
+
+.day.busy {
+  opacity: 0.5; /* Занятые дни чуть тусклее */
+  cursor: not-allowed; /* Курсор показывает, что нельзя нажать */
+}
+
+/* Выделенный (выбранный) день */
+.day.active {
+  border-color: #c9a961;
+  background: #2a221c;
+  box-shadow: inset 0 0 10px rgba(201, 169, 97, 0.3);
+}
+
+.day.active .status {
+  transform: scale(1.2);
+  transition: transform 0.2s;
+}
+
+/* ===== эффект песка на фоне ===== */
+.sand-container {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.sand-layer {
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  /* ОГРОМНЫЙ список песчинок */
+  box-shadow: 
+    10vw 20vh 2px #ffffff, 30vw 50vh 4px #c9a961, 60vw 10vh 3px #e8e0d5, 80vw 80vh 5px #c9a961, 90vw 40vh 2px #ffffff,
+    15vw 70vh 3px #e8e0d5, 45vw 90vh 4px #c9a961, 70vw 30vh 2px #ffffff, 85vw 60vh 5px #c9a961, 5vw 85vh 3px #e8e0d5,
+    25vw 15vh 4px #ffffff, 55vw 65vh 3px #c9a961, 75vw 95vh 2px #e8e0d5, 95vw 25vh 5px #c9a961, 35vw 35vh 3px #ffffff,
+    65vw 75vh 4px #c9a961, 20vw 45vh 2px #ffffff, 50vw 5vh 3px #e8e0d5, 85vw 85vh 5px #c9a961, 40vw 55vh 4px #ffffff,
+    12vw 32vh 3px #e8e0d5, 72vw 12vh 4px #c9a961, 82vw 72vh 2px #ffffff, 22vw 82vh 5px #c9a961, 52vw 42vh 3px #e8e0d5,
+    62vw 62vh 4px #c9a961, 92vw 92vh 3px #ffffff, 2vw 2vh 5px #e8e0d5, 32vw 22vh 2px #c9a961, 42vw 72vh 4px #ffffff,
+    18vw 58vh 3px #c9a961, 38vw 88vh 4px #e8e0d5, 58vw 28vh 2px #ffffff, 78vw 48vh 5px #c9a961, 98vw 18vh 3px #e8e0d5,
+    8vw 68vh 4px #c9a961, 48vw 78vh 3px #ffffff, 68vw 38vh 5px #c9a961, 88vw 58vh 4px #e8e0d5, 28vw 98vh 2px #ffffff,
+    14vw 24vh 3px #c9a961, 34vw 54vh 4px #ffffff, 64vw 14vh 2px #e8e0d5, 84vw 84vh 5px #c9a961, 94vw 44vh 3px #ffffff,
+    19vw 74vh 4px #e8e0d5, 49vw 94vh 2px #c9a961, 74vw 34vh 5px #ffffff, 89vw 64vh 3px #c9a961, 9vw 89vh 4px #e8e0d5,
+    29vw 19vh 2px #ffffff, 59vw 69vh 5px #c9a961, 79vw 99vh 3px #e8e0d5, 99vw 29vh 4px #c9a961, 39vw 39vh 2px #ffffff,
+    69vw 79vh 5px #c9a961, 24vw 49vh 3px #ffffff, 54vw 9vh 4px #e8e0d5, 89vw 89vh 2px #c9a961, 44vw 59vh 5px #ffffff,
+    16vw 36vh 4px #e8e0d5, 76vw 16vh 2px #c9a961, 86vw 76vh 3px #ffffff, 26vw 86vh 5px #c9a961, 56vw 46vh 2px #e8e0d5,
+    66vw 66vh 4px #c9a961, 96vw 96vh 3px #ffffff, 6vw 6vh 5px #e8e0d5, 36vw 26vh 2px #c9a961, 46vw 76vh 4px #ffffff;
+  opacity: 0;
+}
+
+/* Настраиваем слои (скорость) */
+.layer-back {
+  animation: windStraight 6s linear infinite;
+  animation-delay: 0s;
+  opacity: 0.6;
+}
+.layer-mid {
+  animation: windStraight 4s linear infinite;
+  animation-delay: -1.5s;
+  opacity: 0.8;
+}
+.layer-front {
+  animation: windStraight 2.5s linear infinite;
+  animation-delay: -0.5s;
+  filter: drop-shadow(0 0 4px #ffffff); 
+}
+
+/* Анимация: просто летим справа налево */
+@keyframes windStraight {
+  0% {
+    transform: translateX(100vw); /* Начинаем за правым краем */
+    opacity: 0;
+  }
+  10% {
+    opacity: 1; /* Быстро появляемся */
+  }
+  90% {
+    opacity: 1; /* Летим через весь экран */
+  }
+  100% {
+    transform: translateX(-20vw); /* Улетаем за левый край */
+    opacity: 0;
+  }
+}
+
+/* --- КНОПКА ПРОФИЛЯ --- */
+.profile-btn {
+  margin-left: auto; /* Отталкивает профиль в самый правый край */
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Расстояние между иконкой и текстом */
+  
+  /* Стили кнопки */
+  color: #1a1512;
+  background: #c9a961;
+  padding: 8px 15px;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.profile-btn:hover {
+  background: #e8e0d5;
+  box-shadow: 0 0 10px rgba(201, 169, 97, 0.8);
+}
+
+/* --- ИКОНКА ЧЕЛОВЕЧКА --- */
+.user-icon {
+  position: relative;
+  width: 16px;
+  height: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.user-head {
+  width: 8px;
+  height: 8px;
+  background-color: #1a1512;
+  border-radius: 50%;
+}
+
+.user-body {
+  width: 16px;
+  height: 7px;
+  background-color: #1a1512;
+  border-radius: 50% 50% 0 0;
+}
+
+/* ===== ПРОФИЛЬ (Мраморная плита) ===== */
+.profile-content {
+  max-width: 900px;
+  display: flex; /* Выстраиваем колонны и плиту в ряд */
+  justify-content: space-between;
+  align-items: stretch;
+  padding: 20px 0; /* Убираем лишние отступы, чтобы колонны были вровень */
+  background: transparent; /* Убираем темный фон окна, оставляем только мрамор */
+  border: none;
+  box-shadow: none;
+}
+
+/* Внутренняя мраморная плита */
+.profile-inner-content {
+  flex-grow: 1;
+  margin: 0 15px;
+  background-color: #e8e0d5;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.5) 0%, transparent 30%),
+    radial-gradient(circle at 90% 80%, rgba(0, 0, 0, 0.1) 0%, transparent 40%);
+  padding: 40px;
+  border: 2px solid #a89b86;
+  box-shadow: 
+    inset 0 0 20px rgba(0,0,0,0.1),
+    0 10px 25px rgba(0,0,0,0.7);
+  position: relative;
+}
+
+/* Декоративные гвозди на плите */
+.profile-inner-content::before, .profile-inner-content::after {
+  content: '♦';
+  position: absolute;
+  font-size: 14px;
+  color: #8a7a5a;
+}
+.profile-inner-content::before { top: 10px; left: 10px; }
+.profile-inner-content::after { bottom: 10px; right: 10px; }
+
+/* --- Шапка профиля --- */
+.profile-header {
+  text-align: center;
+  margin-bottom: 30px;
+  border-bottom: 1px solid rgba(139, 122, 90, 0.3);
+  padding-bottom: 20px;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  background: #f4f0e6;
+  border: 2px solid #a89b86;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  color: #8a7a5a;
+}
+
+.profile-header h3 {
+  color: #2c241b;
+  font-size: 28px;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+.profile-status {
+  color: #7a6a5a;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.profile-status span {
+  color: #8b0000;
+  font-weight: bold;
+}
+
+/* --- Тело профиля --- */
+.profile-body {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+/* Статистика */
+.profile-stats {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.stat-box {
+  background: #f4f0e6;
+  border: 1px solid #a89b86;
+  padding: 15px;
+  text-align: center;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.stat-value {
+  color: #8b0000;
+  font-size: 32px;
+  font-family: Georgia, serif;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  color: #5a4b3a;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* История */
+.profile-history {
+  flex: 2;
+}
+
+.profile-history h4 {
+  color: #5a4b3a;
+  font-size: 16px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #a89b86;
+  padding-bottom: 5px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px dashed #a89b86;
+  color: #2c241b;
+  font-size: 15px;
+}
+
+.history-item span:first-child {
+  color: #7a6a5a;
+}
+
+/* Подвал */
+.profile-footer {
+  text-align: center;
+  border-top: 1px solid rgba(139, 122, 90, 0.3);
+  padding-top: 20px;
+}
+
+.profile-footer p {
+  color: #5a4b3a;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+/* Кнопка */
+.profile-footer .btn-modal {
+  background: #8a7a5a;
+  color: #f4f0e6;
+}
+.profile-footer .btn-modal:hover {
+  background: #2c241b;
+}
+
+/* Позиционирование крестика */
+.profile-content .close-btn {
+  top: 20px;
+  right:75px;
+  color: #2c241b;
+  z-index: 10;
+}
+.profile-content .close-btn:hover {
+  color: #8b0000;
+}
+
+/* фикс песка */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+/* И на всякий случай сами карточки (услуги, мастера, отзывы) */
+.card, .master-card, .review-card {
+  position: relative;
+  z-index: 2; /* Чтобы уж наверняка были выше */
+}
+
+/* ===== АДАПТИВ ДЛЯ ТЕЛЕФОНОВ ===== */
+@media (max-width: 800px) {
+  
+  /* 1. Шапка и меню */
+  header {
+    flex-direction: column;
+    padding: 15px;
+    gap: 15px;
+  }
+  
+  nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .profile-btn {
+    margin-left: 0; /* Убираем прижатие вправо */
+  }
+
+  /* 2. Сетки (Услуги, Мастера, Отзывы) */
+  .grid {
+    grid-template-columns: 1fr; /* Встают в один столбик */
+  }
+
+  /* 3. Галерея (3 в ряд на компе -> 2 в ряд на телефоне) */
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 4. Отзывы (убираем колонны по бокам, оставляем только табличку) */
+  .column-wrap {
+    display: none; 
+  }
+  .review-content {
+    margin: 0; 
+    padding: 30px 20px;
+  }
+
+  /* 5. Профиль и Модальные окна */
+  .profile-content {
+    flex-direction: column;
+  }
+  .modal-body {
+    flex-direction: column;
+  }
+  .calendar-days {
+    flex-wrap: wrap;
+  }
+  .day {
+    min-width: 30%;
+  }
+
+  /* 6. Форма записи */
+  .booking-form {
+    flex-direction: column;
+  }
+  .booking-form input, .booking-form button {
+    width: 100%;
+  }
+
+  /* 7. Шрифты чуть уменьшаем */
+  h2 { font-size: 28px; }
+  .hero h1 { font-size: 32px; }
+}
+
+/* Для совсем маленьких экранов (айфоны) */
+@media (max-width: 400px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .calendar-days .day { min-width: 100%; }
+}
+
+/* Стили для бургера (скрыт на компе) */
+.burger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.burger span {
+  width: 25px;
+  height: 3px;
+  background-color: #c9a961;
+  transition: 0.3s;
+}
+
+/* Показываем бургер только на мобилках */
+@media (max-width: 800px) {
+  .burger { display: flex; }
+  
+  .nav-links {
+    display: none; /* Скрываем ссылки по умолчанию */
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    padding-top: 15px;
+  }
+  
+  /* Класс для открытого меню (добавляется через JS) */
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+   
+  .booking-form {
+    display: flex;
+    flex-direction: column !important; /* Ставим строго в столбик */
+    width: 100% !important;
+    max-width: 100%;
+  }
+
+  .booking-form input {
+    width: 100% !important; /* Растягиваем на всю ширину */
+    max-width: 100% !important;
+    box-sizing: border-box !important; /* Убираем лишние пиксели */
+    margin: 0 0 15px 0; /* Отступ только снизу */
+  }
+
+  .booking-form button {
+    width: 100% !important; /* Кнопка тоже на всю ширину */
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0;
+  }
+/* ЖЕСТКИЙ ФИКС ГОРИЗОНТАЛЬНОЙ ПРОКРУТКИ */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden; /* Запрещаем сайту ехать вправо */
+  margin: 0;
+  padding: 0;
+}
+
+/* Фикс бегущей строки, чтобы она не распирала экран */
+.ticker-wrap {
+  width: 100vw;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Фикс контейнера с песком */
+.sand-container {
+  width: 100vw !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+/* Если какие-то секции вылезают */
+section, header, footer {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+
+.grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 30px !important;
+  max-width: 1100px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
+  box-sizing: border-box !important;
+}
+
+/* Для галереи (3 колонки) */
+.gallery-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 20px !important;
+  max-width: 1100px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
+  box-sizing: border-box !important;
+}
+
+/* Ограничиваем карточки, чтобы они не растягивались */
+.card, 
+.master-card, 
+.review-card, 
+.gallery-item {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Убираем гигантские пропорции у галереи, если они сломались */
+.gallery-item {
+  aspect-ratio: 4 / 3 !important;
+}
+
+/* Фикс для мобилок (чтобы снова вставали в 1 колонку) */
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+@media (max-width: 500px) {
+  .gallery-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.policy-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.policy-modal.active {
+  display: flex;
+}
+
+.policy-modal__content {
+  background: #17130f;
+  border: 1px solid #5c4b2e;
+  color: #d6c7a9;
+  max-width: 700px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 30px;
+  position: relative;
+  font-family: Georgia, serif;
+  line-height: 1.6;
+}
+
+.policy-modal__close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: #c8a45d;
+  font-size: 32px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.policy-modal__close:hover {
+  color: #ffffff;
+}
+
+.policy-modal__title {
+  color: #c8a45d;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 22px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.policy-modal__text p {
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: #c9bfa9;
+}
+
+.policy-link {
+  color: #c8a45d;
+  text-decoration: none;
+}
+
+.policy-link:visited {
+ color: #c8a45d; /* чтобы и после клика не сине-фиолетела */
+}
+
+.policy-link:hover {
+  color: #333333;
+  text-decoration: underline;
+}
+
+  /* Фикс профиля на мобилках: в одну колонку */
+  .profile-body {
+    flex-direction: column !important;
+    gap: 20px;
+  }
+
+  .profile-stats, 
+  .profile-history {
+    width: 100% !important;
+    flex: none !important;
+  }
+
+  /* История визитов: дата и текст друг под другом */
+  .history-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
